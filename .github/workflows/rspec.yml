@@ -1,8 +1,5 @@
 name: ci
-on:
-  pull_request:
-  push:
-    branches: [ main ]
+on: push
 jobs:
   coverage:
     services:
@@ -16,7 +13,7 @@ jobs:
         ports:
           - 6379:6379
 
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
@@ -31,7 +28,8 @@ jobs:
           sudo chmod +x ./cc-test-reporter
       - name: Generate Coverage
         env:
-          CC_TEST_REPORTER_ID: 88e524e8f638efe690def7a6e2c72b1a9db5cdfa74548921b734d609a5858ee5
+          CC_TEST_REPORTER_ID: 
+            88e524e8f638efe690def7a6e2c72b1a9db5cdfa74548921b734d609a5858ee5
         run: |
           export GIT_BRANCH=${GITHUB_REF#refs/heads/}
           export GIT_COMMIT_SHA=${GITHUB_SHA}
@@ -53,7 +51,7 @@ jobs:
         ports:
           - 6379:6379
 
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     strategy:
       fail-fast: true
